@@ -903,7 +903,7 @@ function newFighter(h,slot,cpu,stocks){
     inp:{l:0,r:0,u:0,d:0},prev:{u:0,a:0,s:0,x:0},ai:{t:0,jcd:0,l:0,r:0,ch:0,chT:0,gz:0}};
 }
 function newGame(d1,d2,cpu2,opts){
-  opts=opts||{};const st=opts.stocks||[3,3];
+  opts=opts||{};opts.arena=opts.arena||'duelo';setArena(opts.arena);const st=opts.stocks||[3,3];
   G={f:[newFighter(d1,0,false,st[0]),newFighter(d2,1,cpu2,st[1])],melee:[],proj:[],ents:[],fx:[],texts:[],later:[],beams:[],
      t:0,shake:0,count:200,over:0,winner:-1,slow:0,stop:0,pend:[null,null],th:opts.th||'olimpo',tip:opts.tip||0,mod:opts.mod||'',zap:[],wave:null};
   if(cpu2)G.f[1].pm=PM_CPU[DIFF]*(opts.pm||1);
@@ -1399,7 +1399,7 @@ const BRAZ=[{x:ST.x1+8,y:ST.y},{x:ST.x2-8,y:ST.y},{x:240,y:110}];
 /* arenas: a base (480×270, sen cámara) e as grandes para liortas, con cámara que se afasta */
 const ARENAS={
  base:{W:480,H:270,st:{x1:96,x2:384,y:196,bot:234},cl:[[126,196,152],[284,354,152],[206,274,110]],br:[[104,196],[376,196],[240,110]]},
- duelo:{bl:0,W:640,H:360,st:{x1:176,x2:464,y:256,bot:294},cl:[[206,276,212],[364,434,212],[286,354,170]],br:[[184,256],[456,256],[320,170]]},
+ duelo:{bl:0,W:720,H:405,st:{x1:174,x2:546,y:288,bot:326},cl:[[206,296,236],[424,514,236],[316,404,180]],br:[[182,288],[538,288],[360,180]]},
  agora:{W:768,H:432,st:{x1:150,x2:618,y:300,bot:340},cl:[[196,300,240],[468,572,240],[330,438,186],[150,224,150],[544,618,150],[352,416,120]],br:[[158,300],[610,300],[384,186]]},
  illas:{W:768,H:432,st:{x1:306,x2:462,y:304,bot:344},cl:[[132,256,296],[512,636,296],[214,318,226],[450,554,226],[344,424,160],[96,170,190],[598,672,190]],br:[[314,304],[454,304],[384,160]]},
  alturas:{W:768,H:432,st:{x1:226,x2:542,y:330,bot:370},cl:[[146,240,274],[528,622,274],[240,340,216],[428,528,216],[340,428,158],[178,262,118],[506,590,118],[100,160,186],[608,668,186]],br:[[234,330],[534,330],[384,158]]}
@@ -1642,9 +1642,9 @@ function stepCam(){const c=G.cam;if(G.arena==='base'){c.x=0;c.y=0;c.z=1;return;}
   (al.length?al:G.f).forEach(f=>{const fx=Math.max(0,Math.min(W,f.x)),fy=Math.max(0,Math.min(H,f.y));x1=Math.min(x1,fx);x2=Math.max(x2,fx);y1=Math.min(y1,fy-50);y2=Math.max(y2,fy);});
   if(!al.length){x1=ST.x1;x2=ST.x2;y1=ST.y-100;y2=ST.y;}
   const vw0=VIEW.x1-VIEW.x0;let need=Math.max((x2-x1+200)/vw0,(y2-y1+150)/SCH,1);need=Math.min(need,W/SCW,H/SCH);
-  const tz=1/need;c.z+=(tz-c.z)*(tz<c.z?.08:.03);
+  const tz=1/need,sn=!c.ok;c.ok=1;c.z+=(tz-c.z)*(sn?1:tz<c.z?.08:.03);
   const vw=SCW/c.z,vh=SCH/c.z,tx=Math.max(0,Math.min(W-vw,((x1+x2)/2*.6+(ST.x1+ST.x2)/2*.4)-(VIEW.x0+VIEW.x1)/2/c.z)),ty=Math.max(0,Math.min(H-vh,(y1+y2)/2-vh*.55));
-  c.x+=(tx-c.x)*.1;c.y+=(ty-c.y)*.1;c.x=Math.max(0,Math.min(W-vw,c.x));c.y=Math.max(0,Math.min(H-vh,c.y));}
+  const k_=sn?1:.1;c.x+=(tx-c.x)*k_;c.y+=(ty-c.y)*k_;c.x=Math.max(0,Math.min(W-vw,c.x));c.y=Math.max(0,Math.min(H-vh,c.y));}
 function render(x){
   x.setTransform(2,0,0,2,0,0);
   if(G.arena!=='base'){stepCam();x.imageSmoothingEnabled=false;x.drawImage(BGS[G.th+'*'],0,0,SCW,SCH);
