@@ -514,7 +514,7 @@ const HEROES=[
  look:{wpn:'broom'}}
 ];/* ============ CRIATURAS: xefes do modo historia, xogables ao vencelas ============ */
 const BOSS=[
-{id:'leon',boss:1,leg:15,face:[21,4],hb:{w:34,h:40},hide:1,st:{spd:1.15,jmp:1.05,wt:1.6,jumps:2},defCD:300,ai:{range:34,ult:(d,dy)=>d>40&&d<200&&dy<30},
+{id:'leon',boss:1,leg:15,face:[21,4],hb:{w:34,h:40},hide:1,st:{spd:1.28,jmp:1.05,wt:1.6,jumps:2},defCD:300,ai:{range:34,ult:(d,dy)=>d>40&&d<200&&dy<30},
  nm:['León de Nemea','León de Nemea','Lleó de Nemea','Nemeako lehoia'],
  ep:['A pel que ningunha arma atravesa','La piel que ningún arma atraviesa','La pell que cap arma no travessa','Inongo armak zeharkatzen ez duen larrua'],
  atk:['Zarpazo|Garras de preto','Zarpazo|Garras de cerca','Urpada|Urpes de prop','Atzaparkada|Atzaparrak gertutik'],
@@ -633,7 +633,6 @@ const BOSS=[
 ];
 const DEFS=HEROES.concat(BOSS);
 const HID={}; DEFS.forEach((h,i)=>HID[h.id]=i);
-HEROES.forEach(h=>{h.face=[11,1];});
 
 /* ============ MODO HISTORIA ============ */
 const STORY=[
@@ -720,6 +719,9 @@ const HG={"meiga":["................", "......KKKK......", ".....KKKKKK.....", "
 "hipolita":["................","......zzzz......",".....zzzzzz.....","....zzzzzzz.....","....zzznnnn.....","...zzznnknB.....","...zz.nnnnnn....","...zz.Snnnn.....","...y...BB.......",".....BBBBBB.....","....nBbBBbBn....","....nBBBBBBn....","....nByyyyBB....",".....rrrrrr.....",".....rdrdrd.....",".....nn..nn.....",".....BB..BB.....",".....bbb.bbb...."],
 "ariadna":["................","......Y.Y.Y.....","......YYYYY.....",".....oooooo.....","....oooooooo....","....oooossss....","...ooossskS.....","...oo.sssssss...","...oo..ssss.....","...o....SS......",".....wwwwww.....","....swwwwwws....","....swrrrrws....","....wwwwwwww....","....wwWwwWww....","...wwwWwwWwww...","...wwwWwwWwww...","...rrrrrrrrrr..."]};
 /* armas: reixa + punto de agarre [x,y] */
+const HGD={"heracles": ["......n...n.........", ".....nynznyn........", "....nyYyyYYyn.......", "....yYkYYYkYYn......", "...yyywwwwwwwy......", "...yyyzsbssbs.......", "...nyyzsksskss......", "...nyyzsssssbs......", "...nyysbbzzbb.......", "...nyysbbbbbb.......", "...nyy..bbbb........", "...nyyyysssyys......", "...nyyyysssyyss.....", "...nyyssassasss.....", "...nyyssaaaassss....", "...SnSssssssssss....", "...SsSsssaassssS....", "...SsSssssssss......", ".....BBBBBBBBB......", ".....nnnnnnnnn......", ".....BnBnBnBnB......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "perseo": ["...w.w.......w.w....", "....wwEeEEEEEww.....", ".....wEEEEEEEw......", ".....Eeeeeeee.......", ".....EEsssssb.......", ".....EEszsszs.......", ".....bbsksskss......", ".....bbsssssSs......", "......ssszzss.......", "......sssssss.......", "........SSS.........", "...pdrPPPPPPPP......", "...pdrPPPPPPPPP.....", "...SdrPPPPPPPPP.....", "...SdrPPPPPPPPss....", "...SdrPPPPPPPPss....", "...SdrPPPPPPPPsS....", "...SdrPPPPPPPP......", "....drBBBBBBBB......", "....drPPPPPPPP......", ".....pPpPpPpPp......", "......ssS.ssS.......", "......bsS.bsS.......", "....w.ssw.ssS.......", ".....wbsSwbsS.......", "......bbbbbbbb......"], "teseo": ["....................", ".......bBbBb........", "......BBBBBBB.......", ".....BBBBBBBB.......", ".....BbsssssB.......", ".....bBsbssbs.......", ".....BBsksskss......", ".....BBsssssSs......", "......ssszzss.......", "......sssssss.......", "........SSS.........", "...nyrRRRRRRRR......", "...nyrRRRRRRRRR.....", "...nyrRRRRRRRRR.....", "...nyrRRRRRRRRss....", "...nyrRRRRRRRRss....", "...nyrRRRRRRRRsS....", "...nyrRRRRRRRR......", ".....BBBBBBBBB......", ".....RRRRRRRRR......", ".....rRrRrRrRr......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "odiseo": [".........n..........", ".......nnnnn........", "......nnnnnnn.......", ".....WBBBBBBs.......", ".....WWsssssW.......", ".....WWsesses.......", ".....WWsksskss......", ".....WWsssssWs......", "......sWWzzWW.......", "......sWWWWWW.......", "........WWWW........", "...gBnGGGGGGGG......", "...gBnGGGGGGGGG.....", "...SBnGGGGGGGGG.....", "...SBnGGGGGGGGss....", "...SBnGGGGGGGGss....", "...SBnGGGGGGGGsS....", "...SBnGGGGGGGG......", "....BnBBBBBBBB......", ".....GGGGGGGGG......", ".....gGgGgGgGg......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "belero": ["....................", ".......YYYYY........", "......YYYYYYY.......", ".....Yrrrrrrr.......", ".....YYsssssY.......", ".....YYsyssys.......", ".....YYsksskss......", ".....YYsssssSs......", "......ssszzss.......", "......sssssss.......", "........SSS.........", "...WwwEEEEEEEE......", "...WwwEEEEEEEEE.....", "...WwwEEEEEEEEE.....", "...WwwEEEEEEEEss....", "...WwwEEEEEEEEss....", "...WwwEEEEEEEEsS....", "...WwwEEEEEEEE......", ".....BBBBBBBBB......", ".....EEEEEEEEE......", ".....eEeEeEeEe......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "ariadna": ["....................", ".......zzyyz........", "......zzzzzzz.......", ".....zzzzzzzz.......", "....zzzsssssz.......", "....zzzsbssbs.......", "....zzzsksskss......", "....zzzsssssSs......", "....bzzssIIss.......", "....bzzssssss.......", "....bzz.SSS.........", "....bzzwwwwww.......", "....bzzwwwwwww......", "....bzzwwwwwww......", "....zWwwwwwwwws.....", "....bWwwwwwwwss.....", "....SWwwwwwwwsS.....", "....SWwwwwwww.......", ".....Wyyyyyyy.......", ".....WWwwwwwww......", ".....WWwwwwwww......", ".....WWwwwwwww......", ".....WWwwwwwww......", ".....WWwwwwwww......", ".....WWwwwwwww......", ".....yybbyybby......"], "hipolita": [".......rrrr.........", "......rRRRRr........", "....RrRRRRRRr.......", "....Rrrrrrrrr.......", "....ooossssso.......", "....ooosrssrs.......", "....ooosksskss......", "....ooosssssSs......", "....roossIIss.......", "....roossssss.......", "....roo.SSS.........", "....roooooooo.......", "....rooooooooo......", "....roooYoYooo......", "....Ssrooooooss.....", "....SsrooYoooss.....", "....SsroooooosS.....", "....SsroYoYoo.......", "......BBBBBBB.......", "......ooooooo.......", "......rororor.......", "......rrr.rrr.......", "......rrd.rrd.......", "......rrr.rrr.......", "......rrr.rrr.......", "......bbbbbbbb......"], "atalanta": ["....................", ".......YYYYY........", ".....yyYYYYYY.......", ".....YyYYYYYY.......", "....YyYsssssY.......", "...YyYYsyssys.......", "...y.YYsksskss......", ".....YYsssssSs......", "......sssIIss.......", "......sssssss.......", "........SSS.........", "....gggGGGGGG.......", "....gggGGGGGGG......", "....SsgGGGGGGG......", "....SsgGGGGGGss.....", "....SsgGGGGGGss.....", "....SsgGGGGGGsS.....", "....SsgGGGGGG.......", "......BBBBBBB.......", "......gGgGgGg.......", "......sss.sss.......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "jason": ["....................", ".......KkKkK........", "......kkkkkkk.......", ".....kkkkkkkk.......", ".....kKsssssk.......", ".....KksKssKs.......", ".....kksksskss......", ".....kksssssSs......", "......ssszzss.......", "......sssssss.......", "...vVVVVVVS.........", "...vVVVVVVwwww......", "...vVVwwwwwwwww.....", "...vVVwwwwwwwww.....", "...vVVwwwwwwwwss....", "...vVVwwwwwwwwss....", "...vVVwwwwwwwwsS....", "...vVVwwwwwwww......", "...vVVBBBBBBBB......", "...vVVwwwwwwww......", ".....WwWwWwWwW......", "......ssS.ssS.......", "......bsS.ssS.......", "......ssS.ssS.......", "......bsS.ssS.......", "......bbbbSSSS......"], "medea": ["....................", ".......kkYkk........", "......kyyyyyk.......", ".....kkkkkkkk.......", "....kkksssssk.......", "....kkksKssKs.......", "....kkksksskss......", "....kkksssssSs......", "....KkkssIIss.......", "....Kkkssssss.......", "....Kkk.SSS.........", "....Kkkvvvvvv.......", "....Kkkvvvvvvv......", "....Kkkvvvvvvv......", "....SKvvvvvvvvs.....", "....SKvvvvvvvss.....", "....SKvvvvvvvsS.....", "....SKvvvvvvv.......", ".....Kyyyyyyy.......", ".....KKvvvvvvv......", ".....KKvvvvvvv......", ".....KKvvvvvvv......", ".....KKvvvvvvv......", ".....KKvvvvvvv......", ".....KKvvvvvvv......", ".....yybbyybby......"], "orfeo": ["....................", ".......GBbBG........", "......GGGGGGG.......", ".....GBBBBBBBG......", ".....BbsssssB.......", ".....bBsbssbs.......", ".....BBsksskss......", ".....BBsssssSs......", "......ssszzss.......", "......sssssss.......", "........SSS.........", "...WWWPPPPPPPw......", "...WWWwwwwwwwww.....", "...SsWwwwwwwwww.....", "...SsWwwwwwwwwss....", "...SsWwwwwwwwwss....", "...SsWwwwwwwwwsS....", "...SsWwwwwwwww......", ".....BBBBBBBBB......", ".....wwwwwwwww......", ".....PwPwPwPwP......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "aquiles": ["......rRRRRRr.......", "....rRRRRRRRRr......", "....Rryyyyyyy.......", ".....yyyyyyyy.......", ".....yyyyyyyy.......", ".....yynnnnny.......", ".....yysksskys......", ".....yyssyssys......", ".....yysssssy.......", "......ssssssy.......", "........SSS.........", "...rRnyyyyyyyy......", "...rRnyyyyyyyyy.....", "...rRnynnnnnyyy.....", "...rRnyyyyyyyyss....", "...rRnyyyYyyyyss....", "...rRnyyyyyyyysS....", "...rRnyyyyyyyy......", "...rRBBBBBBBBB......", "...rRRRRRRRRRR......", ".....rRrRrRrRr......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "thor": ["....................", "......EEEEEEE.......", "......EEEEEEE.......", ".....Eeeeeeee.......", "....OEEssEssO.......", "....OOOsoEsos.......", "....OOOsksskss......", "....OOOsssssOs......", "....oOOOOzzOO.......", "....oOOOOOOOO.......", "....oOO.OOOO........", "...drOOPPPPPPP......", "...drOOPPPPPPPP.....", "...drOOEPEPEPPP.....", "...drpPPPPPPPPss....", "...drpPPEPEPEPss....", "...drpPPPPPPPPsS....", "...drpPEPEPEPP......", "...drBBBBBBBBB......", "...dreeeeeeeee......", ".....KeKeKeKeK......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "breogan": ["......y.y.y.y.......", "......YYYYYYY.......", "......ooooooo.......", ".....oooooooo.......", "....ooossssso.......", "....ooosbssbs.......", "....ooosksskss......", "....ooosssssos......", "....roooozzoo.......", "....roooooooo.......", "....roo.oooo........", "...drooyyYyyGG......", "...droPGGPGGPGG.....", "...drPoGPGGPGGG.....", "...drgGPGGPGGPss....", "...drgPGGPGGPGss....", "...drPGGPGGPGGsS....", "...drgGPGGPGGP......", "...drBBBBBBBBB......", "...drPPPPPPPPP......", ".....pPpPpPpPp......", "......ssS.ssS.......", "......bsS.bsS.......", "......ssS.ssS.......", "......bsS.bsS.......", "......bbbbbbbb......"], "meiga": ["....................", ".....KqqqqqqK.......", ".....KKKKKKKK.......", "....KKKKKKKKK.......", "....KKWsssssWK......", "....KKWsesses.......", "....KKWsksskss......", "....KKKsssssSs......", "....kKKsSIIss.......", "....kKKssssss.......", "....kKK.SSS.........", "....kKKKKKKKK.......", "....kKKKKKKKKK......", "....kKKKKKKKKK......", "....SkKKKKKKKKs.....", "....SkKKKKKKKss.....", "....SkKKKKKKKsS.....", "....SkKKKKKKK.......", ".....kqqqqqqq.......", ".....ddrrrrrrr......", ".....ddrrrrrrr......", ".....ddrrrrrrr......", ".....RdRrRrRrR......", ".....kkKKKKKKK......", ".....kkKKKKKKK......", ".....qqbbqqbbq......"]};
+const HARM={"heracles": 13, "perseo": 13, "teseo": 13, "odiseo": 13, "belero": 13, "ariadna": 12, "hipolita": 12, "atalanta": 12, "jason": 13, "medea": 12, "orfeo": 13, "aquiles": 13, "thor": 13, "breogan": 13, "meiga": 12};
+HEROES.forEach(h=>{h.face=HGD[h.id]?[12,1]:[11,1];});
 const WP={
  broom:{rest:{g:[".B.",".B.",".B.",".B.",".B.",".B.",".B.","yYy","yyy","y.y"],a:[1,6]},hit:{g:["........yy","bBBBBBByYy","........yy"],a:[0,1]}},
  hammer:{rest:{g:["EEEEE","EeEeE","EEEEE","..b..","..b..","..b..","..y.."],a:[2,6]},hit:{g:[".....EEE","bbbbbEeE",".....EEE"],a:[0,1]}},
@@ -757,7 +759,7 @@ function stoneC(src){const c=mkCanvas(src.width,src.height),x=c.getContext('2d')
   x.putImageData(d,0,0);return c;}
 
 /* ---------- poses ---------- */
-function shiftRow(r,dx){if(!dx)return r;const a=r.split('');if(dx>0)return ('.'.repeat(dx)+r).slice(0,16);return (r+'.'.repeat(-dx)).slice(-dx,16-dx);}
+function shiftRow(r,dx){if(!dx)return r;const L=r.length;if(dx>0)return ('.'.repeat(dx)+r).slice(0,L);return (r+'.'.repeat(-dx)).slice(-dx,L-dx);}
 function isDress(rows){return rows[17][7]!=='.'&&rows[17][8]!=='.';}
 function legs(rows,l,rr){return rows.map((r,y)=>{if(y<15)return r;const o=Array(16).fill('.');
   for(let i=0;i<16;i++){const ch=r[i];if(ch==='.')continue;const j=i+(i<8?l:rr);if(j>=0&&j<16)o[j]=ch;}return o.join('');});}
@@ -769,7 +771,30 @@ function poseRows(id,pose){
   if(pose==='atk')rows=rows.map((r,y)=>y<=8?shiftRow(r,1):r);
   if(pose==='hurt')rows=rows.map((r,y)=>y<=8?shiftRow(r,-1):r);
   return rows;}
+const CW2=40,CH2=30,OX2=10,OY2=2;
+function poseRowsHD(id,pose){
+  let rows=HGD[id].slice();const dress=rows[25][9]!=='.'&&rows[24][9]!=='.';
+  const lg=(l,rr)=>rows.map((r,y)=>{if(y<21)return r;const o=Array(20).fill('.');for(let i=0;i<20;i++){const ch=r[i];if(ch==='.')continue;const j=i+(i<10?l:rr);if(j>=0&&j<20)o[j]=ch;}return o.join('');});
+  if(pose==='walk0')rows=dress?rows.map((r,y)=>y>=24?shiftRow(r,1):r):lg(-1,1);
+  if(pose==='walk1')rows=dress?rows.map((r,y)=>y>=24?shiftRow(r,-1):r):lg(1,-1);
+  if(pose==='jump'){const B='.'.repeat(20);rows=dress?rows.map((r,y)=>y>=20?shiftRow(r,(y-19)>>1):r):rows.slice(0,21).concat([rows[21],rows[22],shiftRow(rows[24],1),shiftRow(rows[25],1),B]);}
+  if(pose==='atk')rows=rows.map((r,y)=>y<=10?shiftRow(r,1):r);
+  if(pose==='hurt')rows=rows.map((r,y)=>y<=10?shiftRow(r,-1):r);
+  return rows;}
+function composeHD(id,pose){
+  const g=blank(CW2,CH2),kit=KIT[id],rows=poseRowsHD(id,pose),x1=HARM[id];
+  const sk=HGD[id][7][9]!=='.'?HGD[id][7][9]:'s';
+  const shp=k=>{const s=SH[k];paste(g,s.g,OX2+s.at[0]-1-(pose==='hurt'?1:0),OY2+s.at[1]+3);};
+  if(kit[1])shp(kit[1]);
+  paste(g,rows,OX2,OY2);
+  if(kit[1]==='mirror'||kit[1]==='round'||kit[1]==='pelta')shp(kit[1]);
+  const w=WP[kit[0]],clr=()=>{for(let y=12;y<=16;y++)for(let x=x1+1;x<=x1+2;x++)g[OY2+y][OX2+x]='.';};
+  if(pose==='atk'){clr();paste(g,[sk+sk+sk,sk+sk+sk],OX2+x1+1,OY2+12);const v=w.hit;paste(g,v.g,OX2+x1+3-v.a[0],OY2+12-v.a[1]);}
+  else if(pose==='hurt'){clr();paste(g,[sk+sk,sk+sk,sk,sk],OX2+x1,OY2+8);}
+  else{const v=w.rest;paste(g,v.g,OX2+x1+2-v.a[0],OY2+16-v.a[1]);}
+  return g.map(r=>r.join(''));}
 function compose(id,pose){
+  if(HGD[id])return composeHD(id,pose);
   const g=blank(CW,CHH),kit=KIT[id],rows=poseRows(id,pose);
   const sk=HG[id][10][11]!=='.'?HG[id][10][11]:'s';
   // escudo / aljaba detrás
@@ -783,7 +808,7 @@ function compose(id,pose){
   return g.map(r=>r.join(''));}
 const POSES=['idle','walk0','walk1','jump','atk','hurt'];
 let SPR={};
-function heroCanvas(id,pose){return gridCanvas(compose(id,pose),CW,CHH,0,0);}
+function heroCanvas(id,pose){return HGD[id]?gridCanvas(compose(id,pose),CW2,CH2,0,0):gridCanvas(compose(id,pose),CW,CHH,0,0);}
 /* outros sprites */
 const XG={
 pegaso:["....ww..............",
@@ -881,7 +906,7 @@ function newGame(d1,d2,cpu2,opts){
 }
 const rand=(a,b)=>a+Math.random()*(b-a);
 const opp=f=>G.f[1-f.slot];
-const HB0={w:12,h:22};
+const HB0={w:14,h:28};
 const HB=f=>f.h.hb||HB0;
 function box(f){const b=HB(f);return {x1:f.x-b.w/2,x2:f.x+b.w/2,y1:f.y-b.h,y2:f.y};}
 function ov(a,b){return a.x1<b.x2&&a.x2>b.x1&&a.y1<b.y2&&a.y2>b.y1;}
@@ -1468,7 +1493,7 @@ function blit2(x,img,px,py,face,ax){ // debuxa a escala 2 co eixo en ax (en píx
 function poseOf(f){
   if(f.hitstun>0||f.stunK==='bind')return 'hurt';if(f.atkAnim>0||f.chargeT>0||f.rush)return 'atk';if(!f.onGround&&f.flyT<=0&&f.diveT<=0)return 'jump';
   if(Math.abs(f.vx)>.4)return (Math.floor(f.anim/8)%2)?'walk0':'walk1';return 'idle';}
-function sprTop(f){const D=f.h;return D.boss?f.y-(D.gh+1)*2:f.y-38;}
+function sprTop(f){const D=f.h;return D.boss?f.y-(D.gh+1)*2:HGD[f.id]?f.y-54:f.y-38;}
 function drawFighter(x,f){
   if(f.dead)return;
   const D=f.h,hb=HB(f),blink=f.invT>0&&Math.floor(f.invT/4)%2===0,mount=(f.flyT>0||f.diveT>0)&&f.id==='belero';
@@ -1480,6 +1505,7 @@ function drawFighter(x,f){
   x.save();if(f.intang>0&&f.id==='perseo')x.globalAlpha=.22;else if(blink)x.globalAlpha=.4;
   const shk=f.chg>0?(G.t%4<2?1:-1)*Math.round(f.chg*1.4):0;
   if(D.boss)blit2(x,img,f.x+shk,sprTop(f)-(mount?10:0),f.facing,D.ax);
+  else if(HGD[f.id])blit2(x,img,f.x+shk,f.y-(OY2+26)*2-(mount?10:0),f.facing,OX2+9);
   else blit2(x,img,f.x+shk,f.y-38-(mount?10:0),f.facing,OX+8);
   x.restore();
   const px=Math.round(f.x),cy=f.y-hb.h/2;
@@ -1498,7 +1524,7 @@ function drawFighter(x,f){
   if(f.chg>0){const full=f.chg>=1,rr=Math.max(hb.w,hb.h)/2+10;x.lineWidth=3;x.strokeStyle='rgba(18,14,24,.7)';x.beginPath();x.arc(px,cy,rr,0,7);x.stroke();
     x.strokeStyle=full?(G.t%6<3?'#ffffff':'#f2d27a'):'#d6a23e';x.beginPath();x.arc(px,cy,rr,-Math.PI/2,-Math.PI/2+Math.PI*2*f.chg);x.stroke();}
   const lab=f.cpu?(D.boss||G.story?'':t('cpu')):(f.slot?'2P':'1P');
-  if(lab)txt(x,lab,px,(D.boss?sprTop(f)-14:f.y-58)-(mount?10:0),12,f.slot?'#d83a48':'#4d5aa0','center');
+  if(lab)txt(x,lab,px,(D.boss?sprTop(f)-14:HGD[f.id]?f.y-66:f.y-58)-(mount?10:0),12,f.slot?'#d83a48':'#4d5aa0','center');
 }
 function drawProj(x,p){
   const px=Math.round(p.x),py=Math.round(p.y),d=Math.sign(p.vx)||p.dir||1,R=(a,b,w,h,c)=>{x.fillStyle=c;x.fillRect(a,b,w,h);};
